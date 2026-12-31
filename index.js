@@ -1,32 +1,3 @@
-// --- Protection par mot de passe ---
-(function () {
-    const SITE_PASSWORD = "al mosta9bal";
-    const gate = document.getElementById("password-gate");
-    const form = document.getElementById("password-form");
-    const input = document.getElementById("password-input");
-    const error = document.getElementById("password-error");
-
-    if (!gate || !form) return;
-
-    // Si déjà validé pendant cette session de navigation, on n'affiche pas la barrière
-    if (sessionStorage.getItem("lessor_access_granted") === "true") {
-        gate.classList.add("hidden");
-    }
-
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (input.value === SITE_PASSWORD) {
-            sessionStorage.setItem("lessor_access_granted", "true");
-            gate.classList.add("hidden");
-            error.classList.remove("show");
-        } else {
-            error.classList.add("show");
-            input.value = "";
-            input.focus();
-        }
-    });
-})();
-
 commencerbtn.addEventListener("click", function() {
     const position = langues.offsetTop - 320;
 
