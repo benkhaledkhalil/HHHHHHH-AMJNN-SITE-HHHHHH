@@ -1,0 +1,677 @@
+
+/* Couleur de fond du site */
+body {
+    background: #f4f6fb !important;
+}
+
+/* 0. PASSWORD GATE */
+#password-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #f4f6fb;
+}
+
+#password-gate.hidden {
+    display: none;
+}
+
+.password-gate-box {
+    width: 100%;
+    max-width: 360px;
+    padding: 36px 30px;
+    text-align: center;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px rgba(25, 35, 65, 0.12);
+}
+
+.password-gate-box h3 {
+    margin: 10px 0 8px;
+    font-family: "Playfair Display", serif;
+    color: #313b60;
+}
+
+.password-gate-box p {
+    margin: 0 0 20px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+#password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#password-input {
+    padding: 12px 14px;
+    border: 1px solid #e1e3e8;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+#password-input:focus {
+    outline: none;
+    border-color: #313b60;
+}
+
+#password-form button {
+    padding: 12px 14px;
+    color: #fff;
+    background: #313b60;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#password-form button:hover {
+    opacity: 0.85;
+}
+
+#password-error {
+    display: none;
+    margin-top: 14px !important;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+#password-error.show {
+    display: block;
+}
+
+/* 1. VARIABLES */
+:root {
+    --bleu: #313b60;
+    --bleu-fonce: #1b2559;
+    --bleu-clair: #e9edf6;
+    --blanc: #f4f3f1;
+    --texte: #252525;
+    --gris: #6b7280;
+    --bordure: #e1e3e8;
+    --ombre: 0 8px 28px rgba(25, 35, 65, 0.08);
+}
+
+/* 2. BASE */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--texte);
+    background: #fff;
+    font-family: "Open Sans", sans-serif;
+}
+
+main {
+    flex: 1;
+    padding-bottom: 4rem;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+/* 3. HEADER */
+header {
+    position: relative;
+    padding-top: 1px;
+}
+
+.head-of-web {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: fit-content;
+    max-width: calc(100% - 40px);
+    margin: 22px auto 0;
+    padding: 11px 35px;
+    background: var(--bleu);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(49, 59, 96, 0.13);
+}
+
+.head-of-web a {
+    color: var(--blanc);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.25s;
+}
+
+
+.logo {
+    display: grid;
+    float: left;
+}
+
+.head-of-web a:hover {
+    opacity: 0.75;
+}
+
+.head-of-web .logo {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8%;
+}
+
+.top-header a {
+    color: var(--bleu);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.top-header a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.top-header .re-top-header {
+    transform: translate(60px, -50px);
+}
+
+.top-header #inscription {
+    transform: translate(-55px, -50px);
+}
+
+/* 4. IMAGES DÉCORATIVES */
+.dec-img {
+    position: absolute;
+    top: 43px;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 4%;
+    pointer-events: none;
+}
+
+.dec-img img {
+    width: 100px;
+    max-height: 110px;
+}
+
+.jum-img {
+    transform: translate(30px, 20px);
+}
+
+.fel-img {
+    transform: translate(-40px, 20px);
+}
+
+/* 5. VIDÉO */
+.video-pres-plat {
+    float: right;
+    width: min(44%, 560px);
+    margin: 75px 5% 35px 35px;
+}
+
+.video-pres-plat video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+}
+
+/* 6. BIENVENUE */
+.bienvenu-badge {
+    margin: 100px 0 0 100px;
+    color: var(--bleu);
+}
+
+.bienvenu-badge h3 {
+    margin: 0 0 18px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.2;
+}
+
+.info-palt {
+    margin: 0;
+    color: #313b60;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 7. BOUTONS */
+.c-d {
+    position: relative;
+    left: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    margin: 25px 10px 0 0;
+    padding: 10px 22px;
+    color: var(--bleu);
+    background: #fff;
+    border: 1px solid var(--bleu);
+    border-radius: 18px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s, background 0.25s,
+                transform 0.25s, box-shadow 0.25s;
+}
+
+.c-d:hover {
+    color: #fff;
+    background: var(--bleu);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(49, 59, 96, 0.18);
+}
+
+/* 8. LANGUES */
+.langues-disp h3 {
+    text-align: center;
+    margin-top: 150px;
+    font-family: "Playfair Display", serif;
+    color: #313b60;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.langues-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;            
+    width: 95%;           
+    max-width: 1400px;    
+    margin: 50px auto;
+    
+}
+
+.langue-carre {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 120px;
+    background: #ffffff;
+    border: #e1e3e8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease;
+}
+
+.langue-carre:hover {
+    transform: translateY(-3px);
+}
+
+.photo-langue {
+    width: 51%;
+    object-fit: cover;
+    border-radius: 18px;   /* الانحناء بين الصورة والأزرق */
+}
+
+.texte-fr {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 12px;
+    text-align: center;
+    color: #313b60;
+}
+
+.titre-fr {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.info-fr-cont {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+
+.btn-decouvrir-cour {
+    padding: 10px 22px;
+    background: #313b60;
+    color: #ffffff;
+    border-radius: 30px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+}
+
+.btn-decouvrir-cour:hover {
+    transform: translateY(-3px);
+
+}
+
+/* Information */
+.prof-contact {
+    width: min(90%, 1120px);
+    margin: 0 auto 60px;
+}
+
+.info-prof{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* CADRES */
+.info-prof{
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid var(--bordure);
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+}
+
+.photo-prof {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+}
+
+.photo-prof:hover {
+    transform: scale(1.05) rotate(-3deg);
+
+}
+
+.imp-mess {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 13px;
+    text-decoration: underline;
+    color: red;
+}
+
+.texte-prof {
+    color: #313b60;
+}
+
+.btn-cont-prof {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    margin: 25px 10px 0 0;
+    padding: 10px 22px;
+    color: var(--bleu);
+    background: #fff;
+    border: 1px solid var(--bleu);
+    border-radius: 18px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s, background 0.25s,
+                transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-cont-prof:hover {
+    color: #fff;
+    background: var(--bleu);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(49, 59, 96, 0.18);
+}
+
+.nos-formation-btn-text {
+    color: #313b60;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+
+
+/* 9. FOOTER */
+.footer-container {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    padding: 25px 5% 12px;
+    color: var(--blanc);
+    background: var(--bleu);
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+.footer-logo a {
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-links {
+    float: right;
+    margin: 12px 5% 0 0;
+}
+
+.footer-links h3,
+.social-media h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.footer-links a {
+    display: block;
+    width: fit-content;
+    margin: 8px 0;
+    color: var(--blanc);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.social-media {
+    float: left;
+    margin: 12px 0 0 5%;
+}
+
+.social-icons {
+    display: flex;
+    gap: 18px;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 23px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.75;
+    transform: translateY(-3px);
+}
+
+.divider-footer {
+    clear: both;
+    height: 1px;
+    margin: 35px 0 12px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.footer-bottom {
+    color: var(--blanc);
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+/* ========================================
+   RESPONSIVE
+   À coller à la fin de votre CSS
+======================================== */
+
+img,
+video {
+    max-width: 100%;
+}
+
+/* Tablettes */
+@media (max-width: 1024px) {
+    .head-of-web {
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        padding: 12px 24px;
+    }
+
+    .top-header {
+        padding: 16px 5%;
+    }
+
+    .top-header .re-top-header,
+    .top-header #inscription {
+        transform: none;
+    }
+
+    .dec-img {
+        position: static;
+        padding: 0 5%;
+    }
+
+    .dec-img img {
+        width: 80px;
+    }
+
+    .jum-img,
+    .fel-img {
+        transform: none;
+    }
+
+    /* La vidéo passe sur toute la largeur */
+    .video-pres-plat {
+        float: none;
+        width: 90%;
+        max-width: 640px;
+        margin: 30px auto;
+    }
+
+    .bienvenu-badge {
+        margin: 30px 5% 0;
+        text-align: center;
+    }
+
+    .c-d {
+        left: 0;
+        margin: 20px 5px 0;
+    }
+
+    .langues-disp h3 {
+        margin-top: 70px;
+    }
+
+    .info-prof {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Téléphones */
+@media (max-width: 700px) {
+    .head-of-web {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin-top: 12px;
+        padding: 12px 16px;
+        gap: 10px 18px;
+        font-size: 14px;
+    }
+
+    .head-of-web .logo {
+        flex-basis: 100%;
+        text-align: center;
+        font-size: 23px;
+    }
+
+    .dec-img img {
+        width: 60px;
+        max-height: 70px;
+    }
+
+    /* Cartes des langues en colonne */
+    .langue-carre {
+        flex-direction: column;
+    }
+
+    .photo-langue {
+        width: 100%;
+        height: 220px;
+    }
+
+    .texte-fr {
+        width: 100%;
+    }
+
+    .info-prof {
+        padding: 18px;
+    }
+
+    .photo-prof {
+        height: 240px;
+    }
+
+    .footer-links,
+    .social-media {
+        float: none;
+        margin: 20px 0 0;
+        text-align: center;
+    }
+
+    .footer-links a {
+        margin: 8px auto;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,426 @@
+/* Couleur de fond du site */
+body {
+    background: #f4f6fb !important;
+}
+
+/* 1. VARIABLES */
+:root {
+    --bleu: #313b60;
+    --bleu-fonce: #1b2559;
+    --bleu-clair: #e9edf6;
+    --blanc: #f4f3f1;
+    --texte: #252525;
+    --gris: #6b7280;
+    --bordure: #e1e3e8;
+    --ombre: 0 8px 28px rgba(25, 35, 65, 0.08);
+}
+
+/* 2. BASE */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--texte);
+    background: #fff;
+    font-family: "Open Sans", sans-serif;
+}
+
+main {
+    flex: 1;
+    padding-bottom: 4rem;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+/* 3. HEADER */
+header {
+    position: relative;
+    padding-top: 1px;
+}
+
+.head-of-web {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: fit-content;
+    max-width: calc(100% - 40px);
+    margin: 22px auto 0;
+    padding: 11px 35px;
+    background: var(--bleu);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(49, 59, 96, 0.13);
+}
+
+.head-of-web a {
+    color: var(--blanc);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.25s;
+}
+
+.head-of-web a:hover {
+    opacity: 0.75;
+}
+
+.head-of-web .logo {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8%;
+}
+
+.top-header a {
+    color: var(--bleu);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.top-header a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.top-header .re-top-header {
+    transform: translate(60px, -50px);
+}
+
+.top-header #inscription {
+    transform: translate(-55px, -50px);
+}
+
+/* 2. IMAGES DÉCORATIVES */
+.dec-img {
+    position: absolute;
+    top: 43px;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 4%;
+    pointer-events: none;
+}
+
+.dec-img img {
+    width: 100px;
+    max-height: 110px;
+}
+
+.jum-img {
+    transform: translate(30px, 20px);
+}
+
+.fel-img {
+    transform: translate(-40px, 20px);
+}
+
+/* 3. PRÉSENTATION DU PAGE NOS FORMATIONS */
+
+.langues-bienv {
+    width: min(90%, 1200px);
+    min-height: 350px;
+    margin: 100px auto 68px;
+    padding-right: 500px;
+}
+
+/* Les deux sélecteurs sont conservés pour accepter l'ancien
+   nom .video-français et le nom actuel .vid-plat. */
+.vid-plat,
+.video-français {
+    float: right;
+    width: min(44%, 560px);
+    margin: 75px 5% 35px 35px;
+}
+
+.vid-plat iframe,
+.video-français iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+}
+
+.info-français {
+    margin: 0;
+    color: #5b5b5b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.c-d {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    margin: 20px 10px 0 0;
+    padding: 10px 22px;
+    color: var(--bleu);
+    background: #fff;
+    border: 1px solid var(--bleu);
+    border-radius: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease, background 0.25s ease,
+                transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.c-d:hover {
+    color: #fff;
+    background: var(--bleu);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(49, 59, 96, 0.18);
+}
+
+#contanerLangue { scroll-margin-top: 120px; }
+
+
+/* 4. Attention */
+/* 5. Les Branches */
+
+.titre {
+    margin: 0;
+    color: var(--bleu);
+}
+
+.titre h3 {
+    margin: 0 0 18px;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 3.2vw, 30px);
+    line-height: 1.2;
+}
+
+.info-for {
+    color: #313b60;
+}
+
+.langues-disp h3 {
+    text-align: center;
+    margin-top: 20px;
+    color: #313b60;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-family: "Playfair Display", serif;
+}
+
+.langues-disp h5 {
+    text-align: center;
+    position: relative;
+    top: -30px;
+    color: #313b60;
+    font-size: 1rem;
+    font-weight: 200;
+    line-height: 2;
+}
+
+.langues-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 16px;
+}
+
+.langue-carre {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e1e3e8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease;
+}
+.langue-carre:hover { 
+    transform: translateY(-3px); 
+}
+
+.photo-langue { 
+    display: block; 
+    width: 100%; 
+    height: 220px; 
+    object-fit: cover; 
+}
+
+.info-badge {
+    align-self: flex-start;
+    margin: 16px 0 0 22px;
+    padding: 9px 10px;
+    color: var(--bleu);
+    background: #fff;
+    border: 1px solid var(--bleu);
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    
+}
+
+.texte-fr {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 22px 22px;
+    color: var(--bleu);
+}
+
+.titre-fr { 
+    margin: 0 0 10px; 
+    font: 700 22px "Playfair Display", serif; 
+}
+.info-fr-cont { flex: 1; 
+    margin: 0 0 18px; 
+    font-size: 14px; 
+    line-height: 1.5; }
+
+.btn-decouvrir-cour {
+    align-self: stretch;
+    padding: 12px 22px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: var(--bleu);
+    border-radius: 30px;
+    font-size: 14px;
+    transition: transform 0.25s ease;
+}
+
+.btn-decouvrir-cour:hover { 
+    transform: translateY(-3px); 
+}
+
+.info-dev-lin {
+    display: flex;
+    justify-content: center;
+    text-align: left;
+    position: relative;
+    top: -10px;
+}
+
+
+
+/* FOOTER */
+
+.footer-container {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    padding: 25px 5% 12px;
+    color: var(--blanc);
+    background: var(--bleu);
+}
+
+.footer-logo {
+    text-align: center;
+}
+
+.footer-logo a {
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-links {
+    float: right;
+    margin: 12px 5% 0 0;
+}
+
+.footer-links h3,
+.social-media h4 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.footer-links a {
+    display: block;
+    width: fit-content;
+    margin: 8px 0;
+    color: var(--blanc);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.social-media {
+    float: left;
+    margin: 12px 0 0 5%;
+}
+
+.social-icons {
+    display: flex;
+    gap: 18px;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 23px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icons a:hover {
+    opacity: 0.75;
+    transform: translateY(-3px);
+}
+
+.divider-footer {
+    clear: both;
+    height: 1px;
+    margin: 35px 0 12px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.footer-bottom {
+    color: var(--blanc);
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+
+@media (max-width: 1000px) {
+    .langues-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .fr-carre { flex-direction: column; }
+    .photo-langue { width: 100%; height: 220px; }
+}
